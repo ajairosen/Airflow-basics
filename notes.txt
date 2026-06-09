@@ -1,0 +1,59 @@
+https://www.youtube.com/watch?v=IiczxlbQb8s&t=7078s
+
+1. Create 4 folders
+    config, logs, plugins, dags
+
+2. download docker-compose.yaml
+    from https://airflow.apache.org/docs/apache-airflow/3.2.1/docker-compose.yaml
+
+
+3. Add this line 
+        ` ports:
+            - "5432:5432" `
+        
+        below line 100 and intend properly in docker-compose.yaml. Also set ` AIRFLOW__CORE__LOAD_EXAMPLES: 'false' `
+
+        create .env. and add
+            AIRFLOW_UID = 50000
+        
+
+4. 
+    pip install uv
+    uv init
+    uv sync
+    .venv\Scripts\activate
+
+    ## Then install dependencies
+    uv add apache-airflow
+
+
+5. docker   
+
+    #In terminal
+    docker compose up -d
+
+
+6. Access
+
+    Goto -> http://localhost:8080/
+    login: default username: airflow , password: airflow
+
+7. Create your dags in  dags folder
+
+8. in config\airflow.cfg 
+    dagbag_import_timeout = 30.0   #this is to change timeout #set it to 10 for faster loading
+
+9. Check logs to confirm whther the setup is running properly. You will get some files in log folder
+
+10. To run postgres shell in docker -> 
+    docker exec -it <containerr-name> psql -U <username> -d <password>
+Eg. docker exec -it airflowtutorial-postgres-1 psql -U airflow -d airflow
+    Type \dt -> Get all tables and schemas
+
+
+
+##### GENERAL
+
+- To stop docker: docker compose stop
+- Check running containers: dcoker ps
+- Use pendulum library to make uniform datetime for airflow which more compatible
